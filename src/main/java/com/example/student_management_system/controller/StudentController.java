@@ -2,19 +2,12 @@ package com.example.student_management_system.controller;
 
 import com.example.student_management_system.model.StudentModel;
 import com.example.student_management_system.service.StudentService;
-import jdk.jfr.Registered;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class StudentController {
-
-//    @GetMapping("/")
-//    public String student() {
-//        return "Hi";
-//    }
 
     private final StudentService service;
 
@@ -29,8 +22,25 @@ public class StudentController {
         return service.addStudent(student);
     }
 
+    //Display
+    @GetMapping("/students")
+    public List<StudentModel> getAllStudents() {
+        return service.getAllStudents();
+    }
 
+    //Update student details
+    @PutMapping("/update/{id}")
+    public StudentModel updateStudent(@RequestBody StudentModel student, @PathVariable String id) {
+        return  service.updateStudent(student, id);
+    }
 
+    //Delete
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteStudentById(@PathVariable String id) {
+        service.deleteStudentById(id);
+        return "student deleted";
+    }
 
 
 }
