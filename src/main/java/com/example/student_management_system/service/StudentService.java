@@ -43,7 +43,7 @@ public class StudentService {
     //Delete the data
 
     public void deleteStudentById(String id) {
-        repository.findById(id).orElseThrow(() -> new RuntimeException("student not found"));
+        repository.deleteById(id);
 
     }
 
