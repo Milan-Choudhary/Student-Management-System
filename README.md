@@ -1,32 +1,74 @@
 # Student Management System
 
-## Overview
-The Student Management System is designed to streamline the administration of student information and processes in educational institutions. This comprehensive system caters to the needs of students, teachers, and administrative staff and enhances productivity through various features.
+## Tech Stack
+- **Spring Boot**: The core framework used for building the application.
+- **Java**: The primary programming language used.
+- **Thymeleaf**: View layer for rendering UI.
+- **Hibernate**: ORM tool for database interactions.
+- **MySQL**: The database used for storing student records.
+- **Maven**: Build tool for managing dependencies and building the project.
 
-## Key Features
-1. **Student Enrollment**: Facilitates easy enrollment of students into courses and programs.
-2. **Course Management**: Allows admins and faculty to create and manage courses, including syllabus and grading structure.
-3. **Grade Tracking**: Provides tools for tracking student grades and performance over time.
-4. **Attendance Monitoring**: Enables tracking of student attendance, helping educators identify patterns and potential issues.
-5. **User Roles**: Distinct access levels for students, faculty, and administrators to ensure data integrity and security.
-6. **Reporting System**: Generates reports on student performance, course effectiveness, and attendance analytics.
+## Project Structure
+```
+Student-Management-System/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+└── README.md
+```
 
-## Technologies Used
-- Frontend: HTML, CSS, JavaScript
-- Backend: Node.js, Express
-- Database: MongoDB
+## Installation and Setup
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Milan-Choudhary/Student-Management-System.git
+   cd Student-Management-System
+   ```
+2. **Install dependencies**:
+   ```bash
+   mvn install
+   ```
+3. **Run the application**:
+   ```bash
+   mvn spring-boot:run
+   ```
+4. **Set up the database**:
+   - Create a MySQL database named `student_management`.
+   - Update `application.properties` with your database configuration.
 
-## Installation
-1. Clone the repository: `git clone https://github.com/Milan-Choudhary/Student-Management-System.git`
-2. Navigate to the project directory: `cd Student-Management-System`
-3. Install dependencies: `npm install`
-4. Run the application: `npm start`
+## API Documentation
+- **GET /students**: Retrieve all students.
+- **GET /students/{id}**: Retrieve a student by ID.
+- **POST /students**: Add a new student.
+- **PUT /students/{id}**: Update a student.
+- **DELETE /students/{id}**: Remove a student.
 
-## Contributing
-Contributions are welcome! Please read the contribution guidelines before making changes to the project.
+## Usage Examples
+- **Retrieve All Students**:
+   ```bash
+   curl -X GET http://localhost:8080/students
+   ```
+- **Add a New Student**:
+   ```bash
+   curl -X POST -H "Content-Type: application/json" -d '{"name":"John Doe", "age":21}' http://localhost:8080/students
+   ```
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+## Testing
+- Tests can be run using Maven:
+   ```bash
+   mvn test
+   ```
 
-## Contact
-For any inquiries, please contact the project maintainer at Milan-Choudhary.
+## Contributing Guidelines
+1. Fork the repository.
+2. Create a new branch for your feature or bug fix.
+3. Commit your changes.
+4. Push to the branch.
+5. Open a pull request.
+
+## Contact Information
+For any inquiries, please reach out:
+- **Email**: milanchoudhary@example.com
+- **GitHub**: [Milan-Choudhary](https://github.com/Milan-Choudhary)
